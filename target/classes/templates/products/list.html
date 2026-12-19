@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Management</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">P</span><div><strong>ProductHub</strong><small>Inventory management</small></div></div><a class="button primary" th:href="@{/products/new}">＋ Add Product</a></header>
+<main class="container">
+  <section class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Products</h1><p class="muted">Manage your catalogue, pricing and stock in one place.</p></div></section>
+  <div class="stats">
+    <article class="stat-card"><span class="stat-icon violet">▦</span><div><p>Total products</p><strong th:text="${totalProducts}">0</strong></div></article>
+    <article class="stat-card"><span class="stat-icon amber">!</span><div><p>Low stock (5 or fewer)</p><strong th:text="${lowStockCount}">0</strong></div></article>
+  </div>
+  <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Product catalogue</h2><p class="muted">Search by product name or category.</p></div>
+      <form class="search-form" th:action="@{/}" method="get"><input type="search" name="keyword" th:value="${keyword}" placeholder="Search products..."><button class="button secondary" type="submit">Search</button><a class="button ghost" th:href="@{/}">Clear</a></form>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th class="right">ACTIONS</th></tr></thead>
+      <tbody>
+        <tr th:each="product : ${products}">
+          <td><div class="product-name" th:text="${product.name}">Product name</div><div class="description" th:text="${product.description != null and !product.description.isBlank() ? product.description : 'No description'}">Description</div></td>
+          <td><span class="category" th:text="${product.category}">Category</span></td>
+          <td class="price" th:text="${'₹' + #numbers.formatDecimal(product.price, 1, 'COMMA', 2, 'POINT')}">₹0.00</td>
+          <td th:text="${product.quantity}">0</td>
+          <td><span th:if="${product.quantity == 0}" class="status out">Out of stock</span><span th:if="${product.quantity > 0 and product.quantity <= 5}" class="status low">Low stock</span><span th:if="${product.quantity > 5}" class="status in">In stock</span></td>
+          <td class="right actions"><a class="action-link" th:href="@{/products/edit/{id}(id=${product.id})}">Edit</a><form th:action="@{/products/delete/{id}(id=${product.id})}" method="post" onsubmit="return confirm('Delete this product?');"><button class="action-link danger" type="submit">Delete</button></form></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(products)}"><td colspan="6" class="empty"><div class="empty-icon">⌕</div><strong>No products found</strong><p>Try another search or add your first product.</p><a class="button primary" th:href="@{/products/new}">Add Product</a></td></tr>
+      </tbody></table>
+    </div>
+    <div class="table-footer"><span th:text="${#lists.size(products) + ' product(s) shown'}">0 products shown</span><span>Inventory updates are saved to MySQL</span></div>
+  </section>
+  <footer>ProductHub · Product Management System</footer>
+</main>
+</body></html>

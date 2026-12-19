@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${pageTitle}">Product form</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header class="topbar"><a class="brand brand-link" th:href="@{/}"><span class="brand-mark">P</span><div><strong>ProductHub</strong><small>Inventory management</small></div></a><a class="button ghost" th:href="@{/}">← Back to products</a></header>
+<main class="form-container">
+  <p class="eyebrow">PRODUCT CATALOGUE</p><h1 th:text="${pageTitle}">Add Product</h1><p class="muted">Enter the details below. Fields marked * are required.</p>
+  <form class="panel product-form" th:action="@{/products/save}" th:object="${product}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <div class="form-grid">
+      <div class="field full"><label for="name">Product name *</label><input id="name" type="text" th:field="*{name}" placeholder="e.g. Wireless Mouse" maxlength="100" required><small class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small></div>
+      <div class="field"><label for="category">Category *</label><input id="category" type="text" th:field="*{category}" placeholder="e.g. Electronics" maxlength="100" required><small class="error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></small></div>
+      <div class="field"><label for="price">Price (₹) *</label><input id="price" type="number" th:field="*{price}" min="0.01" step="0.01" placeholder="999.00" required><small class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></small></div>
+      <div class="field"><label for="quantity">Quantity in stock *</label><input id="quantity" type="number" th:field="*{quantity}" min="0" step="1" placeholder="20" required><small class="error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></small></div>
+      <div class="field full"><label for="description">Description</label><textarea id="description" th:field="*{description}" rows="4" maxlength="500" placeholder="Add product details (optional)"></textarea><small class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></small></div>
+    </div>
+    <div class="form-actions"><a class="button ghost" th:href="@{/}">Cancel</a><button class="button primary" type="submit">Save Product</button></div>
+  </form>
+  <p class="form-note">Tip: Set quantity to 0 to mark a product as out of stock.</p>
+</main>
+</body></html>
